@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Tap Kotak</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1e293b;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    #info {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 90vw;
+      height: 65vh;
+      margin: 20px auto;
+      background: #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #94a3b8;
+    }
+
+    #target {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: #22c55e;
+      border-radius: 12px;
+      display: none;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #message {
+      font-size: 18px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Game Tap Kotak</h1>
+
+  <div id="info">
+    <div>Skor: <span id="score">0</span></div>
+    <div>Waktu: <span id="time">30</span></div>
+  </div>
+
+  <button onclick="startGame()">Mulai Game</button>
+  <div id="message">Tekan tombol mulai untuk bermain</div>
+
+  <div id="gameArea">
+    <div id="target"></div>
+  </div>
+
+  <script>
+    let score = 0;
+    let timeLeft = 30;
+    let gameRunning = false;
+    let timer;
+    const target = document.getElementById("target");
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("time");
+    const gameArea = document.getElementById("gameArea");
+    const message = document.getElementById("message");
+
+    function randomPosition() {
+      const maxX = gameArea.clientWidth - target.clientWidth;
+      const maxY = gameArea.clientHeight - target.clientHeight;
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+      target.style.left = x + "px";
+      target.style.top = y + "px";
+    }
+
+    function moveTarget() {
+      if (!gameRunning) return;
+      randomPosition();
+    }
+
+    target.addEventListener("click", function() {
+      if (!gameRunning) return;
+      score++;
+      scoreEl.textContent = score;
+      moveTarget();
+    });
+
+    function startGame() {
+      score = 0;
+      timeLeft = 30;
+      gameRunning = true;
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft;
+      message.textContent = "Cepat tap kotaknya!";
+      target.style.display = "block";
+      moveTarget();
+
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          gameRunning = false;
+          target.style.display = "none";
+          message.textContent = "Game selesai! Skor kamu: " + score;
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
